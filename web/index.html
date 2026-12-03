@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control Loop Lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Control Loop Lab</h1>
+    <p>Two tanks, one pump and a level sensor that can get stuck.</p>
+  </header>
+  <main>
+    <section class="controls" aria-labelledby="playback-heading">
+      <div>
+        <h2 id="playback-heading">Playback</h2>
+        <div class="buttons">
+          <button id="play" type="button">Play</button>
+          <button id="step" type="button">Step</button>
+          <button id="rewind" type="button">Rewind</button>
+        </div>
+        <label for="seek">Simulation time <output id="time" for="seek">0 s</output></label>
+        <input id="seek" type="range" min="0" value="0">
+      </div>
+      <form id="fault-form">
+        <h2>Stuck sensor</h2>
+        <label for="fault">Fault starts at (s)</label>
+        <div class="buttons">
+          <input id="fault" type="number" min="0" step="1" required>
+          <button type="submit">Apply fault</button>
+        </div>
+        <p id="replay-summary" role="status"></p>
+      </form>
+    </section>
+    <section class="simulator" aria-label="Tank state and time series">
+      <aside class="plant" aria-labelledby="plant-heading">
+        <h2 id="plant-heading">Plant state</h2>
+        <div class="tanks">
+          <div class="tank" data-tank="a">
+            <span>Tank A</span>
+            <meter id="tank-a" min="0" aria-label="Tank A water level"></meter>
+            <output id="litres-a">—</output>
+          </div>
+          <div class="tank" data-tank="b">
+            <span>Tank B</span>
+            <meter id="tank-b" min="0" aria-label="Tank B water level"></meter>
+            <output id="litres-b">—</output>
+          </div>
+        </div>
+        <dl>
+          <div><dt>Sensor readout</dt><dd id="reading">—</dd></div>
+          <div><dt>Pump command</dt><dd id="command">Off</dd></div>
+          <div><dt>Pump state</dt><dd id="pump">Off</dd></div>
+          <div><dt>High-level cutoff</dt><dd id="cutoff">Ready</dd></div>
+        </dl>
+        <h3>Water balance</h3>
+        <dl>
+          <div><dt>Inlet</dt><dd id="inlet">0 L</dd></div>
+          <div><dt>A to B</dt><dd id="transfer">0 L</dd></div>
+          <div><dt>Drain</dt><dd id="outlet">0 L</dd></div>
+          <div><dt>Overflow</dt><dd id="spill">0 L</dd></div>
+          <div><dt>Unaccounted</dt><dd id="difference">0 L</dd></div>
+        </dl>
+      </aside>
+      <div class="traces">
+        <section aria-labelledby="levels-heading">
+          <h2 id="levels-heading">Water levels</h2>
+          <div class="legend"><span class="a">Tank A</span><span class="b">Tank B</span><span class="limit">Cutoff</span></div>
+          <canvas id="levels" class="levels" role="img" aria-label="Tank A and Tank B water in litres over simulated seconds"></canvas>
+        </section>
+        <section aria-labelledby="marbles-heading">
+          <h2 id="marbles-heading">Event timeline</h2>
+          <p>Bright markers have played. Faint markers are still ahead.</p>
+          <canvas id="marbles" class="marbles" role="img" aria-describedby="events-note" aria-label="Six lanes of sensor, controller, cutoff and pump events"></canvas>
+          <details>
+            <summary>Read the event log</summary>
+            <p id="events-note">The log includes events across the entire run.</p>
+            <div class="table-scroll" tabindex="0" aria-label="Full event log">
+              <table>
+                <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Detail</th></tr></thead>
+                <tbody id="events"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <noscript>This simulator requires JavaScript to run.</noscript>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>
